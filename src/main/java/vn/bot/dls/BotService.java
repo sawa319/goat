@@ -9,6 +9,7 @@ import android.media.Image;
 import android.media.ImageReader;
 import android.media.projection.MediaProjection;
 import android.media.projection.MediaProjectionManager;
+import android.util.Base64;
 import android.util.DisplayMetrics;
 import android.graphics.*;
 import android.os.*;
@@ -17,12 +18,16 @@ import android.view.accessibility.AccessibilityEvent;
 import android.widget.*;
 
 public class BotService extends AccessibilityService {
-    // Toạ độ theo tỉ lệ màn hình ngang (x, y). CHỈNH cho đúng máy của bạn.
-    static final float[] JOY = {0.13f, 0.76f};     // cần điều khiển
-    static final float[] PASS = {0.77f, 0.88f};    // chuyền (khi tấn công)
-    static final float[] SHOOT = {0.92f, 0.86f};   // sút
-    static final float[] DEFEND = {0.76f, 0.86f};  // nút đỏ (khi phòng thủ)
-    static final float ATTACK_DIR = 1f;            // 1 = sang phải, -1 = sang trái
+    // Vị trí đo trên màn hình 960x540 (tỉ lệ x, y).
+    static final float[] JOY = {0.150f, 0.750f};    // cần điều khiển
+    static final float[] PASS = {0.805f, 0.880f};   // nút B
+    static final float[] SHOOT = {0.928f, 0.880f};  // nút A
+    static final float[] DEFEND = PASS;             // phòng thủ: B = Pressure
+    static final float ATTACK_DIR = 1f;             // 1 = sang phải, -1 = sang trái
+
+    // Mẫu ảnh xám: nút tạm dừng và chữ PRESSURE.
+    private static final byte[] PAUSE_T = Base64.decode("PAUSE VFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFNTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT05OTk5OTk5OTk5vqqqqT05OTk5OkaqqqmdOTk5OTk5OTk5OTk5OTk5OTk5Ojf///05OTk5OTs3///99Tk5OTk5OTk5OTU1NTU1NTU1NTY3///9OTU1NTU3N////fE1NTU1NTU1NTUxMTExMTExMTEyN////TUxMTExMzf///3xMTExMTExMTExLS0tLS0tLS0tLjf///0xLS0tLS8z///97S0tLS0tLS0tLS0tLS0tLS0tLS4z///9MS0tLS0vM////e0tLS0tLS0tLS0pKSkpKSkpKSkqM////TEpKSkpKzP///3pKSkpKSkpKSkpJSUlJSUlJSUlJjP///0tJSUlJScz///95SUlJSUlJSUlJSEhISEhISEhISIz///9KSEhISEjL////eUhISEhISEhISEdHR0dHR0dHR0eM////SkdHR0dHy////3hHR0dHR0dHR0dHR0dHR0dHR0dHi////0pHR0dHR8v///94R0dHR0dHR0dHRkZGRkZGRkZGRov///9JRkZGRkbL////d0ZGRkZGRkZGRkVFRUVFRUVFRUWL////SEVFRUVFy////3dFRUVFRUVFRUVEREREREREREREi////0hERERERMr///92RERERERERERERERERERERERERIv///9IRERERETK////dURERERERERERENDQ0NDQ0NDQ0OK////R0NDQ0NDyv///3VDQ0NDQ0NDQ0NCQkJCQkJCQkJCiv///0ZCQkJCQsr///90QkJCQkJCQkJCQkJCQkJCQkJCQor///9GQkJCQkLJ////dEJCQkJCQkJCQkFBQUFBQUFBQUGK////RkFBQUFByf///3NBQUFBQUFBQUFAQEBAQEBAQEBAW4eHh0JAQEBAQHOHh4dTQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQD8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8/Pz8+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PTw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw=", Base64.DEFAULT);
+    private static final byte[] PRESS_T = Base64.decode("PRESS o5eSk5OSj5KSko+NjYuLjZi1zc3NuaGTxM6Wj46Nkp/OwpSOk5ORsc2vk5OVnJCOjo6Ojo2Ojo6SkpKTkJSgpJiTkpKSkpKQkJKQj4+Ojo6fzMamkJCSkqzOzc3MwJuUus7NwqaOj8vNlI+Qssyojo6Ojo6Ojo6OkJKSkpOTlJ+RkpGRkJKVkpKTkpKSmJOTkszNkqK6ypKSn7G3vs7LkpOdtMzMsaDNwZKSksvMjI2mm46Ojo6OjpCSkpKRj5GUjY+Ojo+Sk5OUk5Olzc7Or5K3zs7OzbiVkqCVk5LLzJuzjo6PzMi3zaiSkqLNvYyTzMyuj4+OjYyNjo6SkpKRj5CSkJCSkpWSk5e8zsmyzs6YnM7Jp5KSkpvOzb7IzL23zMy9wcy6vM2UkY+6zKKOwcy8zMCRkI2Ojo2QkJCQkpKTkJKSkpKSkpLGzraUlLDOqJDLzpqov86usMXNxrGSkqO9zM25jqzMsI6bzMyOrs3BkKjNvpKQkJCSk5ORkJKSko+Sk5OSkpKSm83OmJnFzpeTs87Ozs61nJKPkpOSkpKSkpKSkI2Ov83NzMyqnc3No5KSyc6TkpKSkpKSkpGSkpKSkZGSkpKjmpCxzr/Ozs7JrpzPuqGSlJSTkZKSkpKSkZGRkpKPj4+ltregkcrNx861sM7Gk5KpkY+PjpCSkpKSlZORkqXNzc20ksfOvJixzs6tk5KTk5SUlZWUkpKSkI6OjpGSkpKSk5ORkLfNupLMzs7OnZCvzrWQjo2PkpKSk5KSk6PMxavNzqCfzs2SkpKVkpKSlJSUk5SUk5KSkpCPj4+PkpKSkpSSj42NrpKTzcWhkpGzzs7OrpCNj5KSkpWRkKDOx5KSpc6skbbOuZKSkpKSkpOTk5KSkpKSkpGSkJCRkI+SkpKUkpGQkI6Sk87DkpK8zs6cu82nkJCRkJCTkpK2zs6ek7rOnZOTvJKTk5KSkpKSkpKSkpKSk4+OkpKSk5GQkZKSk5OTk5OQkJC4yZPCzs7Nk4/BzaKRkpCRkpKSkrLNzLXNspOTk5OQk5OSkpKSkpKSkpKSkpSRj5GSk5OTkpKSkpKTlZaVk5GNj6jKzsGezsePj8eVkI+QkZKSkpKTsM7OtpOTk5OSjpCQk5OTk5OTkpKSkpKTlJOSkpKSk5KSkpKSkpWXlZOSkZCQqs68laLMwI6Pjo2Ojo6SkpKSk5Otzs6ok5KTk4+QkJOTk5SVlZOTk5KSkJKTkpKSkZGTkpKSkpKSkpKSkpKSkpCwzLKSpZWOjo6PkI+Nk5OTk5WTk6rOwpOSkZKTk5OTkpKTk5SUlJOSkpCRkpKSk5CRlJOTkpKSkpKQkpKSkpKSkLXNrI6Njo6PkJKRjZOTk5SUk5OTppOTk5CQk5OTk5KSk5SUlZWVk5KVlZOUlJWVlpeWlpOSkJKQjpCSkpKSkpKSv6+OjY2Oj5COjo2QkJCQkJCQkJCSkpKVk5OTk5KSkpaiq6mpq6moqKqqqqqrq6qlnZaUlJKQkI+QkJCQkJCRkI+Pjo6NjY+Pjo6Ojo6PkI6Ojo6Ojo6Ok5ORkpKRkZKVqcDAwcLAv76/wcHCwsLCv7uzppqRj4+Pj4+Pj4+Pj46Ojo6Ojo6Oj42MjpCQkZORjo6OjpCQkJGSkJCSkpGTlqnExcTFxMPDw8TExMXFxcbFw8G2l4+NjY6Ojo+QkJCPjo6Ojo6PkJGPjI2SkpKTko+SkpCSk5OTk5OSk5KSlJanw8XFxcXFxcTDw8PFxcXFw8TEwLCRjo2Ojo6PkJCQkJCQkJCRkpKTkpCPkpKSkZCRlpaSkpSUlJWWlJSTk5SWqcLExcbFxcPBwcLCw8PExMLDxMO7oZCQkJKRj5CSkpKQjpCSkpGRk5STkpKSkpKQkpSUkpKTk5OUlZSUlJSUl6vExsbFwrOwrqusra6vtr3DwsLCw7CWk4+TkpGSkpKSkYuNkpCPj5GSkpKTk5OQkJKSk5STkpKSk5OTk5OTk5arxMbGxcKVkY+QkJGRkJmrv8PCwsO1mpKOj5GSkpKSkJGPkJKSkZGRj5CQ", Base64.DEFAULT);
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private WindowManager wm;
@@ -90,37 +95,48 @@ public class BotService extends AccessibilityService {
         if (running) handler.postDelayed(loop, 600);
     }
 
-    private void act(Bitmap bmp) {
-        w = bmp.getWidth(); h = bmp.getHeight();
+    private void act(Bitmap shot) {
+        w = shot.getWidth(); h = shot.getHeight();
         if (w < h) { status.setText("Chờ game (màn hình ngang)"); return; }
-        int red = count(bmp, DEFEND, true), blue = count(bmp, PASS, false);
+        Bitmap bmp = Bitmap.createScaledBitmap(shot, 960, 540, true);
+        double pause = match(bmp, PAUSE_T, 22, 10, 34, 32);
+        double press = match(bmp, PRESS_T, 742, 443, 64, 24);
         String state;
-        if (red > 12) {
+        if (pause < 0.7) {
+            state = "NGOÀI TRẬN";
+        } else if (press > 0.6) {
             state = "PHÒNG THỦ";
             hold(DEFEND, 500);
-        } else if (blue > 6) {
+        } else {
             state = "TẤN CÔNG";
             tick++;
             if (tick % 8 == 0) hold(SHOOT, 350);
             else if (tick % 3 == 0) hold(PASS, 80);
             else drag(ATTACK_DIR * 0.07f, tick % 2 == 0 ? 0.04f : -0.04f);
-        } else {
-            state = "NONE";
         }
-        status.setText("Tình trạng: " + state + (debug ? "  đỏ=" + red + " xanh=" + blue : ""));
+        status.setText("Tình trạng: " + state
+                + (debug ? String.format("  dừng=%.2f ép=%.2f", pause, press) : ""));
     }
 
-    // Đếm số điểm ảnh đỏ/xanh trong vùng nhỏ quanh một nút.
-    private int count(Bitmap b, float[] p, boolean wantRed) {
-        int n = 0, cx = (int) (p[0] * w), cy = (int) (p[1] * h), s = h / 24;
-        for (int i = -3; i <= 3; i++)
-            for (int j = -3; j <= 3; j++) {
-                int x = Math.max(0, Math.min(w - 1, cx + i * s / 3));
-                int y = Math.max(0, Math.min(h - 1, cy + j * s / 3));
-                int c = b.getPixel(x, y), r = Color.red(c), g = Color.green(c), bl = Color.blue(c);
-                if (wantRed ? (r > 170 && g < 80 && bl < 80) : (bl > 120 && bl > r + 40 && bl > g)) n++;
+    // Độ giống (-1..1) giữa mẫu và vùng ảnh, cho phép lệch vài điểm ảnh.
+    private double match(Bitmap b, byte[] t, int x, int y, int tw, int th) {
+        int n = tw * th;
+        int[] px = new int[n];
+        double best = -1;
+        for (int dy = -3; dy <= 3; dy++)
+            for (int dx = -3; dx <= 3; dx++) {
+                b.getPixels(px, 0, tw, x + dx, y + dy, tw, th);
+                double sa = 0, sb = 0, saa = 0, sbb = 0, sab = 0;
+                for (int i = 0; i < n; i++) {
+                    int c = px[i];
+                    double u = (Color.red(c) * 3 + Color.green(c) * 6 + Color.blue(c)) / 10;
+                    double v = t[i] & 255;
+                    sa += u; sb += v; saa += u * u; sbb += v * v; sab += u * v;
+                }
+                double d = Math.sqrt((saa - sa * sa / n) * (sbb - sb * sb / n));
+                if (d > 0) best = Math.max(best, (sab - sa * sb / n) / d);
             }
-        return n;
+        return best;
     }
 
     private void hold(float[] p, int ms) {
