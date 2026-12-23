@@ -2,6 +2,14 @@ package vn.bot.dls;
 
 import android.accessibilityservice.AccessibilityService;
 import android.accessibilityservice.GestureDescription;
+import android.content.Intent;
+import android.hardware.display.DisplayManager;
+import android.hardware.display.VirtualDisplay;
+import android.media.Image;
+import android.media.ImageReader;
+import android.media.projection.MediaProjection;
+import android.media.projection.MediaProjectionManager;
+import android.util.DisplayMetrics;
 import android.graphics.*;
 import android.os.*;
 import android.view.*;
@@ -23,25 +31,59 @@ public class BotService extends AccessibilityService {
     private boolean running = false, debug = true;
     private int tick = 0, w, h;
 
+    // Được MainActivity gán sau khi người dùng cho phép chụp màn hình.
+    static int code;
+    static Intent data;
+    private MediaProjection projection;
+    private VirtualDisplay display;
+    private ImageReader reader;
+
     private final Runnable loop = new Runnable() {
         @Override public void run() {
             if (!running) return;
-            takeScreenshot(Display.DEFAULT_DISPLAY, getMainExecutor(), new TakeScreenshotCallback() {
-                @Override public void onSuccess(ScreenshotResult r) {
-                    Bitmap hw = Bitmap.wrapHardwareBuffer(r.getHardwareBuffer(), r.getColorSpace());
-                    Bitmap bmp = hw.copy(Bitmap.Config.ARGB_8888, false);
-                    r.getHardwareBuffer().close();
-                    if (running) act(bmp);
-                    bmp.recycle();
-                    next();
+            try {
+                prepare();
+                Image img = reader.acquireLatestImage();
+                if (img != null) {
+                    Image.Plane pl = img.getPlanes()[0];
+                    Bitmap bmp = Bitmap.createBitmap(pl.getRowStride() / pl.getPixelStride(),
+                            img.getHeight(), Bitmap.Config.ARGB_8888);
+                    bmp.copyPixelsFromBuffer(pl.getBuffer());
+                    Bitmap cut = Bitmap.createBitmap(bmp, 0, 0, img.getWidth(), img.getHeight());
+                    img.close();
+                    act(cut);
                 }
-                @Override public void onFailure(int code) {
-                    status.setText("Lỗi chụp màn hình: " + code);
-                    next();
-                }
-            });
+                next();
+            } catch (Throwable e) { fail(e); }
         }
     };
+
+    // Tạo (hoặc đổi cỡ khi xoay màn hình) màn hình ảo để lấy ảnh.
+    private void prepare() {
+        DisplayMetrics m = new DisplayMetrics();
+        wm.getDefaultDisplay().getRealMetrics(m);
+        if (reader != null && reader.getWidth() == m.widthPixels && reader.getHeight() == m.heightPixels) return;
+        if (projection == null) {
+            if (data == null) throw new IllegalStateException("Mở app DLS Bot, bấm 'Cho phép chụp màn hình'");
+            projection = getSystemService(MediaProjectionManager.class).getMediaProjection(code, data);
+        }
+        ImageReader old = reader;
+        reader = ImageReader.newInstance(m.widthPixels, m.heightPixels, PixelFormat.RGBA_8888, 2);
+        if (display == null) {
+            display = projection.createVirtualDisplay("bot", m.widthPixels, m.heightPixels, m.densityDpi,
+                    DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR, reader.getSurface(), null, null);
+        } else {
+            display.resize(m.widthPixels, m.heightPixels, m.densityDpi);
+            display.setSurface(reader.getSurface());
+        }
+        if (old != null) old.close();
+    }
+
+    private void fail(Throwable e) {
+        running = false;
+        status.setMaxWidth(getResources().getDisplayMetrics().widthPixels / 2);
+        status.setText("LỖI: " + e.getMessage());
+    }
 
     private void next() {
         handler.removeCallbacks(loop);
@@ -136,6 +178,7 @@ public class BotService extends AccessibilityService {
     @Override public void onDestroy() {
         running = false;
         handler.removeCallbacks(loop);
+        if (projection != null) projection.stop();
         if (panel != null) wm.removeView(panel);
         super.onDestroy();
     }
