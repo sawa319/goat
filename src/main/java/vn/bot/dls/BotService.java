@@ -26,22 +26,34 @@ public class BotService extends AccessibilityService {
     private final Runnable loop = new Runnable() {
         @Override public void run() {
             if (!running) return;
-            takeScreenshot(Display.DEFAULT_DISPLAY, getMainExecutor(), new TakeScreenshotCallback() {
-                @Override public void onSuccess(ScreenshotResult r) {
-                    Bitmap hw = Bitmap.wrapHardwareBuffer(r.getHardwareBuffer(), r.getColorSpace());
-                    Bitmap bmp = hw.copy(Bitmap.Config.ARGB_8888, false);
-                    r.getHardwareBuffer().close();
-                    if (running) act(bmp);
-                    bmp.recycle();
-                    next();
-                }
-                @Override public void onFailure(int code) {
-                    status.setText("Lỗi chụp màn hình: " + code);
-                    next();
-                }
-            });
+            try {
+                takeScreenshot(Display.DEFAULT_DISPLAY, getMainExecutor(), new TakeScreenshotCallback() {
+                    @Override public void onSuccess(ScreenshotResult r) {
+                        try {
+                            Bitmap hw = Bitmap.wrapHardwareBuffer(r.getHardwareBuffer(), r.getColorSpace());
+                            if (hw == null) throw new IllegalStateException("ảnh chụp rỗng");
+                            Bitmap bmp = hw.copy(Bitmap.Config.ARGB_8888, false);
+                            r.getHardwareBuffer().close();
+                            if (bmp == null) throw new IllegalStateException("không sao chép được ảnh");
+                            if (running) act(bmp);
+                            bmp.recycle();
+                            next();
+                        } catch (Throwable e) { fail(e); }
+                    }
+                    @Override public void onFailure(int code) {
+                        status.setText("Lỗi chụp màn hình: " + code);
+                        next();
+                    }
+                });
+            } catch (Throwable e) { fail(e); }
         }
     };
+
+    private void fail(Throwable e) {
+        running = false;
+        status.setMaxWidth(getResources().getDisplayMetrics().widthPixels / 2);
+        status.setText("LỖI: " + e);
+    }
 
     private void next() {
         handler.removeCallbacks(loop);
