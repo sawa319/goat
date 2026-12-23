@@ -1,0 +1,485 @@
+# FASTKickAI 1.2d VPhone - config cho VPhoneGaGa = config 1.2d cua ban tren LDPlayer, chi doi toa do nut cho may ao
+#   (JOY_X/JOY_Y, A, B, C do tren may ao 960x540 o ban ARM truoc). Chep thanh Pictures/fastkickai/config.txt trong may ao.
+# ======================================================================
+#  FASTKICKAI - CẤU HÌNH (FAST 1.0, dựa trên KickAI v5.51)
+#  File: Documents\XuanZhi9\Pictures\fastkickai\config.txt (sửa bằng Notepad, lưu lại là bot dùng ở trận sau / lần chạy sau)
+#  Cách ghi: TÊN = số. Dòng bắt đầu bằng # là ghi chú, bot bỏ qua.
+#  Thiếu dòng nào thì bot dùng số mặc định có sẵn trong engine.
+#  Quy ước chung:
+#    - Tọa độ màn hình theo LDPlayer 960 x 540 (ngang), gốc ở góc trái trên.
+#    - m = mét trong sân (sân dài 112 m, rộng 76 m). ms = mili giây (1000 ms = 1 giây).
+#    - 1 = bật, 0 = tắt.
+#    - d = khoảng cách từ bóng tới khung thành đối thủ (m) - số hiện trên bảng nổi.
+#    - Nút: 0 = A (HARD KICK, sút), 1 = B (LOW KICK, chuyền), 2 = C (LOFTED KICK, bóng bổng).
+# ======================================================================
+
+# ======================================================================
+#  LỐI CHƠI NHANH (khác KickAI): 2 chạm nhanh, chọc khe, nghỉ ngắn sau mỗi đường chuyền. Các dòng khác KickAI:
+#    HOLD_MIN = 0.12 (nhận bóng, khống chế chừng 0,12 giây rồi chuyền), HOLD_MAX = 0.45, SIDE_PASS_HOLD = 0.35,
+#    PASS_AIM_MS = 100, FZ_HOLD = 0.2, PASS_CD = 0.35, TB_ON = 1 (chọc khe),
+#    PASS_FACE_DEG = 70 + PASS_FACE_WAIT = 0.25 (chưa quay về người nhận thì quay người tối đa 0,25 giây rồi mới chuyền - giữ độ chuẩn).
+#  Các ngưỡng an toàn của đường chuyền (OPEN_NEAR, OPEN_LANE, LANE_...) giữ nguyên như KickAI để không chuyền ẩu.
+# ======================================================================
+# 1. MÀN HÌNH VÀ NÚT BẤM (đo trên LDPlayer 960 x 540)
+# ======================================================================
+#   Joystick: tâm (JOY_X, JOY_Y), kéo xa tối đa JOY_R px.
+JOY_X = 165
+JOY_Y = 385
+JOY_R = 70
+#   Nút A (sút), B (chuyền), C (bóng bổng), nút tạm dừng.
+A_X = 877
+A_Y = 460
+B_X = 730
+B_Y = 460
+C_X = 877
+C_Y = 312
+PAUSE_X = 38
+PAUSE_Y = 27
+# Điểm S (giữa màn hình, lệch phải): nhấp để dốc bóng khi tấn công cánh.
+S_X = 565
+S_Y = 262
+# Điểm "Secondary press" (giữ khi phòng ngự để gọi người thứ 2 vào kèm).
+PRESS2_X = 565
+PRESS2_Y = 262
+# Nút CONTINUE sau trận.
+CONT_X = 848
+CONT_Y = 510
+# Thanh TEAM BOOST (vàng, góc phải trên).
+BOOST_X = 810
+BOOST_Y = 27
+# Chạm sai chỗ thì thử đổi các số này (0/1). Bình thường để 0.
+TOUCH_SWAPXY = 0
+TOUCH_FLIPX = 0
+TOUCH_FLIPY = 0
+# Cầu thủ chạy ngược trái-phải / lên-xuống so với joystick thì đổi thành 1.
+JOY_FLIP_LR = 0
+JOY_FLIP_UD = 0
+
+# ======================================================================
+# 2. CHUNG
+# ======================================================================
+# Số lần bot đọc game và quyết định mỗi giây.
+HZ = 60
+# In trạng thái ra cửa sổ: 0 = không, 1 = mỗi 5 giây, 2 = mỗi lần đổi việc.
+VERBOSE = 1
+# 1 = cuối mỗi trận ghi thống kê vào Pictures\fastkickai\thongke.txt: số cú sút, bàn thắng/thua (tool đếm), mất bóng ở đâu và vì sao, đường chuyền theo từng lý do (tới chân mình / bị cướp).
+STATS = 1
+# 1 = ghi nhật ký log.txt (nặng hơn). diag.txt chỉ ghi khi bật trong app hoặc chọn 10/12 trong KickAI.bat.
+LOG = 0
+# Chế độ: 0 = đá với máy (CAREER), 1 = Dream League Live. App và KickAI.bat tự chọn, không cần sửa.
+LIVE = 0
+# Đội của bạn: -1 = tự nhận (thủ môn đội mình luôn ở dưới màn hình, camera Ball), 0 = đội đầu bảng, 1 = đội sau.
+TEAM = -1
+# Tên cầu thủ đội bạn (viết hoa, không dấu, cách nhau dấu phẩy) - chỉ dùng phụ khi tự nhận đội.
+MY_PLAYERS = -
+# Kích thước sân: biên dọc ở cách trục giữa HALF_W m, vạch cuối sân ở cách vạch giữa HALF_L m.
+HALF_W = 38
+HALF_L = 56
+# Số hậu vệ và tiền đạo trong đội hình (4-4-2: 4 và 2; 4-3-3: 4 và 3; 3-5-2: 3 và 2).
+N_DEF = 4
+N_FWD = 2
+
+# ======================================================================
+# 3. TỰ BẤM MENU, SAU TRẬN, BOOST
+# ======================================================================
+# 1 = tự bấm menu (CAREER, TEAM, BEST TEAM, PLAY NOW, PLAY, đóng popup X đỏ, hết mùa).
+AUTO_MENU = 1
+# 1 = trước mỗi trận vào TEAM bấm BEST TEAM.
+BEST_TEAM = 1
+# Chờ sau mỗi lần bấm menu (ms).
+MENU_WAIT_MS = 800
+# Vẫn ở màn hình cũ thì sau bao nhiêu giây bấm lại.
+MENU_REPEAT = 3
+# 1 = lỡ vào màn hình câu lạc bộ (STADIUM, TRAINING...) thì bấm mũi tên quay lại; màn hình lạ có mũi tên thì chờ MENU_BACK_WAIT giây rồi bấm.
+MENU_BACK = 1
+MENU_BACK_WAIT = 8
+# 1 = tự bấm RESUME (tạm dừng giữa trận, hết hiệp).
+AUTO_RESUME = 1
+# 1 = tự bấm TAP TO SKIP (sau bàn thắng) và CONTINUE sau trận.
+AUTO_SKIP = 1
+# CONTINUE sau trận hiện 2 lần liền: bấm lần 1, chờ CONT_WAIT_MS ms rồi bấm lần 2.
+CONT_WAIT_MS = 2000
+# 1 = cuối mùa, màn hình CHALLENGES (NORMAL / LEGENDARY): bấm lần lượt từng nút xanh CLAIM PRIZE, hết nút mới bấm TAP TO CONTINUE.
+AUTO_CLAIM = 1
+# Chờ sau mỗi lần bấm CLAIM PRIZE (ms).
+CLAIM_WAIT_MS = 1000
+# 1 = tự bấm TEAM BOOST khi nó hiện (bấm lại nếu 2 giây sau vẫn còn, tối đa 4 lần).
+BOOST = 1
+# Sau khi bấm BOOST, ít nhất bao nhiêu giây mới bấm lại.
+BOOST_GAP = 15
+# Đá Live: nút TEAM ở màn hình LIVE XP chỉ bấm lại sau ít nhất bao nhiêu giây.
+LIVE_TEAM_GAP = 8
+# Đá Live: sau khi bấm LIVE XP (đang tìm trận) chờ bao nhiêu giây mới bấm lại gì đó.
+LIVE_XP_WAIT = 15
+
+# ======================================================================
+# 4. CÁCH BẤM KHI CHUYỀN / SÚT
+# ======================================================================
+# 1 = khi chuyền/sút nhả joystick rồi mới bấm nút (1 ngón); 0 = 2 ngón cùng lúc.
+ONE_FINGER = 1
+# Cách bấm nút: 0 giữ joy + chạm; 1 nhả joy chờ 80 ms rồi chạm; 2 nhả joy chờ 80 ms giữ 250 ms; 3 nhả joy chờ 150 ms chạm 2 lần.
+KICK_VARIANT = 1
+# Nhả joy rồi chờ bao nhiêu ms mới bấm nút.
+KICK_WAIT_MS = 40
+# Chỉ bấm chuyền/sút khi bóng cách chân dưới bao nhiêu m.
+KICK_BALL_DIST = 1.1
+# Bóng cách chân dưới bao nhiêu m thì coi là "bóng trong chân".
+OWN_DIST = 1.5
+# 1 = chế độ đo lực chuyền (chỉ để thử nghiệm). Để 0.
+PASS_CAL = 0
+
+# ======================================================================
+# 5. CHUYỀN BÓNG
+# ======================================================================
+#   Lực chuyền: giữ B = PASS_MS_BASE + PASS_MS_PER_M x khoảng cách (ms), trong khoảng PASS_MS_MIN..PASS_MS_MAX.
+#   Ví dụ hiện tại: 10 m = 300 ms, 20 m = 370 ms, 27 m trở lên = 420 ms.
+PASS_MS_BASE = 230
+PASS_MS_PER_M = 7
+PASS_MS_MIN = 100
+PASS_MS_MAX = 420
+# Không chuyền cho đồng đội đứng gần hơn bao nhiêu m (chuyền thường, chuyền vào trong ở góc sân, đá phát lại).
+PASS_MIN_DIST = 10
+# Chuyền xa nhất bao nhiêu m.
+PASS_MAX_DIST = 38
+# 1 = khi chuyền, joy chỉ về người nhận và giữ đến khi nhả B xong.
+PASS_JOY_HOLD = 1
+# Ngắm joy về người nhận bao nhiêu ms rồi mới bấm B.
+PASS_AIM_MS = 100
+# Ngắm joy trước khi bấm (cách bấm cũ, khi PASS_JOY_HOLD = 0).
+AIM_MS = 150
+# Chuyền đón trước người nhận đang chạy (0 = chuyền vào chân, 1 = đón hết mức).
+PASS_LEAD = 0
+# 1 = chuyền xong giữ joy theo hướng người nhận tới khi bóng tới chân (hoặc bị cướp), tối đa PASS_FOLLOW_MAX giây.
+PASS_FOLLOW = 1
+PASS_FOLLOW_MAX = 3
+#   Người nhận "trống": không đối thủ nào trong OPEN_NEAR m và đường chuyền cách đối thủ ít nhất OPEN_LANE m.
+OPEN_NEAR = 3
+OPEN_LANE = 1.5
+#   Kiểm tra đường chuyền theo chỗ đối thủ SẼ tới khi bóng bay qua: tốc độ bóng (m/giây), thời gian đối thủ phản ứng (giây), tốc độ đối thủ chạy ra chặn (m/giây).
+LANE_BALL_SPEED = 16
+LANE_REACT = 0.3
+LANE_RUN = 2.5
+#   Chuyền dài: từ LONG_PASS_DIST m trở lên. Đường chuyền phải rộng thêm LONG_LANE_PER_M m mỗi mét, đón trước tối đa LONG_LEAD_MAX m,
+#   chờ cầu thủ quay người lệch dưới LONG_FACE_DEG độ (tối đa LONG_AIM_MAX_MS ms) rồi mới chuyền.
+LONG_PASS_DIST = 18
+LONG_LANE_PER_M = 0.06
+LONG_LEAD_MAX = 3
+LONG_FACE_DEG = 30
+LONG_AIM_MAX_MS = 300
+# Giữ bóng ít nhất HOLD_MIN giây, tối đa HOLD_MAX giây rồi chuyền; đối thủ sát hơn PANIC_DIST m thì được chuyền sớm.
+HOLD_MIN = 0.12
+HOLD_MAX = 0.45
+PANIC_DIST = 5
+# 1 = có bóng là chuyền ngay sau PASS_NOW_HOLD giây (dễ chuyền sai, nên để 0).
+PASS_NOW = 0
+PASS_NOW_HOLD = 0.1
+# 1 = không chuyền về: người nhận đứng sau người cầm bóng hơn BACK_TOL m thì bỏ qua; không có ai thì rê tiếp.
+NO_BACK_PASS = 1
+BACK_TOL = 1
+# 1 = cho phép chuyền ngang/về khi phía trên không có ai (khi NO_BACK_PASS = 0).
+BACK_PASS = 0
+# 1 = không ai phía trên thì sau SIDE_PASS_HOLD giây chuyền ngang cho người trống bên cạnh.
+SIDE_PASS = 1
+SIDE_PASS_HOLD = 0.35
+# 1 = không chuyền cho đồng đội cách trục giữa sân hơn NO_WIDE_X m (sát biên); rê bóng ra ngoài NO_WIDE_X m thì không đẩy joy ra biên.
+NO_WIDE = 1
+NO_WIDE_X = 28
+#   Chuyền ở GẦN KHUNG THÀNH (FZ_ON = 1; vùng cách khung thành đối thủ dưới FZ_DIST m):
+#    - người nhận phải trống hơn: không đối thủ trong FZ_OPEN_NEAR m, đường chuyền cách đối thủ ít nhất FZ_OPEN_LANE m;
+#    - người nhận phải đứng ở chỗ sút tốt hơn: nhìn thấy khung thành rộng hơn người cầm bóng ít nhất FZ_BETTER_DEG độ;
+#    - người cầm bóng phải giữ bóng ít nhất FZ_HOLD giây và quay mặt lệch dưới FZ_FACE_DEG độ so với người nhận rồi mới chuyền.
+#   Không có ai đạt thì không chuyền: sút (nếu được), che bóng hoặc kéo ra cánh.
+FZ_ON = 1
+FZ_DIST = 30
+FZ_OPEN_NEAR = 4.5
+FZ_OPEN_LANE = 2.2
+FZ_BETTER_DEG = 3
+FZ_HOLD = 0.2
+FZ_FACE_DEG = 60
+#   Chọc khe (TB_ON = 1): đồng đội đang chạy về phía khung thành (nhanh hơn TB_RUN m/giây) -> chuyền vào khoảng trống trước mặt anh ta
+#   (đón trước TB_LEAD lần quãng anh ta chạy trong lúc bóng bay, tối đa TB_LEAD_MAX m). Chỉ chuyền khi đường bóng tới điểm đó cách đối thủ
+#   ít nhất TB_LANE m, anh ta tới điểm đó sớm hơn mọi đối thủ (chạy TB_OPP_SPEED m/giây) ít nhất TB_MARGIN giây, và điểm đó cao hơn người cầm
+#   bóng ít nhất TB_GAIN m. Chọn chọc khe thay cho chuyền lên thường khi nó đưa bóng lên xa hơn ít nhất 5 m.
+TB_ON = 1
+TB_RUN = 3
+TB_LEAD = 1
+TB_LEAD_MAX = 8
+TB_LANE = 1.8
+TB_MARGIN = 0.3
+TB_GAIN = 6
+TB_OPP_SPEED = 6.5
+#   Chuyền nhanh mà vẫn chuẩn: PASS_FACE_DEG > 0 thì trước mỗi đường chuyền, nếu người cầm bóng quay lệch khỏi người nhận hơn PASS_FACE_DEG độ
+#   thì kéo joy về người nhận cho quay người, chờ tối đa PASS_FACE_WAIT giây (tính từ lúc nhận bóng). 0 = tắt.
+PASS_FACE_DEG = 70
+PASS_FACE_WAIT = 0.25
+# Chuyền xong nghỉ bao nhiêu giây mới cho làm việc khác (nhỏ = người nhận được chơi tiếp sớm hơn).
+PASS_CD = 0.35
+
+# ======================================================================
+# 6. RÊ BÓNG VÀ BỊ ÁP SÁT
+# ======================================================================
+# Bản 623: đã bỏ hẳn lối rê bóng vào trung lộ (không còn DRIBBLE_CENTER, CENTER_*, SOLO_*, CROWD_*, WIDE_PASS_X).
+# Đường rê coi là trống khi đối thủ không tới gần hơn bao nhiêu m trong 1,2 giây tới.
+DRIBBLE_FREE = 2.5
+# Đối thủ áp sát trong bao nhiêu m thì chuyền ngay cho người có đường chuyền trống nhất (0 = tắt).
+PRESS_PASS_DIST = 2
+# 1 = bị áp sát (trong SHIELD_DIST m): quay lưng về đối thủ và chuyền ngay cho đồng đội ở phía sau lưng.
+SHIELD = 1
+SHIELD_DIST = 2.5
+# Khi bị áp sát không chuyền về phía đối thủ: bỏ qua người lệch khỏi hướng đối thủ dưới khoảng 60 độ (0,5 = 60 độ, 0 = 90 độ).
+SHIELD_TOWARD = 0.5
+# Đối thủ sát hơn CLOSE_DIST m: rê ra xa CLOSE_TURN giây rồi chuyền cho người gần nhất có đường trống (CLOSE_TURN = 0 thì tắt).
+CLOSE_DIST = 1
+CLOSE_TURN = 0.5
+# 1 = bóng gần biên dọc (cách biên TL_ZONE m) và cầu thủ sắp chạm bóng (cách TL_NEAR m): joy về phía trong sân, không đẩy ra biên.
+TL_GUARD = 1
+TL_ZONE = 3
+TL_NEAR = 0.6
+# "Bóng dính chân": trong 0,3 giây bóng cách chân trung bình dưới GLUE_DIST m và chạy cùng vận tốc (chênh dưới GLUE_DV m/giây).
+GLUE_DIST = 1.8
+GLUE_DV = 3
+
+# ======================================================================
+# 7. SÚT
+# ======================================================================
+# Cách khung thành dưới SHOOT_DIST m thì được sút. Dưới SHOOT_FIRST_DIST m thì ưu tiên sút, không chuyền (dùng số lớn hơn).
+SHOOT_DIST = 21
+SHOOT_FIRST_DIST = 24
+# 1 = trong tầm sút thì không chuyền nữa; chưa sút được (quay lưng, góc hẹp) thì rê về phía khung thành rồi sút.
+SHOOT_NO_PASS = 1
+#   Lực sút theo khoảng cách tới khung thành (SHOT_POWER = 1). Nút: 0 = A, 1 = B (sút sệt).
+#      dưới SHOT_D1 m            : nút SHOT_BTN1, giữ SHOT_MS1 ms
+#      SHOT_D1 tới SHOT_D2 m     : nút SHOT_BTN2, giữ SHOT_MS2 ms
+#      từ SHOT_D2 m trở ra       : nút SHOT_BTN3, giữ SHOT_MS3 ms
+SHOT_POWER = 1
+SHOT_D1 = 11
+SHOT_BTN1 = 0
+SHOT_MS1 = 100
+SHOT_D2 = 17
+SHOT_BTN2 = 0
+SHOT_MS2 = 130
+SHOT_BTN3 = 0
+SHOT_MS3 = 150
+# SHOT_POWER = 0 thì mọi cú sút giữ A bằng số ms này (cách cũ).
+SHOOT_HOLD_MS = 150
+# 1 = nhắm cột xa (so với người sút); 0 = nhắm phía ngược với thủ môn. Điểm nhắm cách giữa khung thành SHOT_AIM_X m.
+SHOT_FAR_POST = 1
+SHOT_AIM_X = 2.6
+# 1 = trước khi sút xem đường bóng tới 2 cột: cột định nhắm bị chặn thì đổi cột; cả 2 bị chặn (hậu vệ cách đường bóng dưới SHOT_LANE m)
+#   thì không sút, trừ khi đã gần hơn SHOT_FORCE_DIST m; bỏ sút thì được phép chuyền.
+SHOT_LANE_CHECK = 1
+SHOT_LANE = 1
+SHOT_FORCE_DIST = 11
+#   Bị áp sát gần khung thành: đối thủ cách người cầm bóng dưới FZ_PRESS_DIST m và còn cách khung thành dưới FZ_PRESS_SHOOT m
+#   thì vẫn sút dù đường sút bị chặn (cú sút bị chặn thường ra phạt góc, chuyền vội thì mất bóng). Cần FZ_ON = 1 (mục 5).
+FZ_PRESS_DIST = 2.5
+FZ_PRESS_SHOOT = 16
+#   Bị áp sát TRONG VÒNG CẤM (BOX_ON = 1): cách khung thành dưới BOX_DIST m, đối thủ cách dưới BOX_PRESS m thì KHÔNG sút vội:
+#    - bóng chưa nằm trong chân (cách chân hơn BOX_BALL m) thì chạy vào bóng trước;
+#    - người chưa quay về điểm nhắm (lệch hơn BOX_FACE độ) thì kéo joy về khung thành, xoay lệch BOX_TURN_DEG độ tránh người áp sát;
+#    - tối đa BOX_SETTLE_MAX giây; hết giờ mà vẫn lệch hơn BOX_FACE_MAX độ thì không sút (che bóng / chuyền), lệch ít hơn thì sút.
+BOX_ON = 1
+BOX_DIST = 18
+BOX_PRESS = 2.5
+BOX_BALL = 0.9
+BOX_FACE = 40
+BOX_TURN_DEG = 35
+BOX_SETTLE_MAX = 0.6
+BOX_FACE_MAX = 70
+# Chỉ sút khi lệch khỏi giữa khung thành ít hơn min(SHOOT_WIDE, 5 + 0,6 x khoảng cách tới vạch cuối) m.
+SHOOT_WIDE = 12
+# Bị ép mà cách khung thành dưới bao nhiêu m thì sút luôn.
+SHOOT_PRESS_DIST = 22
+# Không có ai để chuyền thì sút khi cách khung thành dưới bao nhiêu m.
+SOLO_SHOOT_DIST = 24
+# Bóng lăn trước mặt cầu thủ mình trong vòng bao nhiêu m (game báo mình có bóng) và đang trong tầm thì sút luôn.
+SHOT_REACH = 2.5
+# 1 = không sút khi đang quay lưng: hướng chạy lệch khỏi hướng khung thành quá SHOT_FACE_DEG độ.
+NO_SHOT_BACK = 1
+SHOT_FACE_DEG = 90
+
+# ======================================================================
+# 8. TẤN CÔNG CÁNH (vùng đỏ trên bản đồ nhỏ)
+# ======================================================================
+# 1 = bật tấn công cánh.
+WING = 0
+#   Vùng đỏ (nửa sân đối thủ): cách trục giữa sân từ WING_X_OUT m trở ra, từ vạch giữa sân tới vạch cuối;
+#   cộng thêm phần cách trục giữa từ WING_X_IN m trở ra trong WING_DEPTH m sát vạch cuối.
+WING_X_OUT = 21
+WING_X_IN = 10
+WING_DEPTH = 18.5
+#   Dốc bóng: chạy song song đường biên về phía vạch cuối đối thủ; sát biên hơn WING_FLAG_IN m thì lách nhẹ vào trong.
+WING_FLAG_IN = 2
+#   Nhấp S: chỉ khi cầu thủ đã giữ bóng liên tục WING_S_HOLD giây (rời chân dưới WING_HOLD_GAP giây vẫn tính là giữ),
+#   bóng cách chân dưới WING_S_BALL m, d > WING_S_MIN_D m; tối đa WING_S_MAX lần mỗi pha, cách nhau ít nhất WING_S_MS ms, mỗi lần chạm WING_S_TAP_MS ms.
+WING_S_HOLD = 1
+WING_HOLD_GAP = 0.3
+WING_S_BALL = 1.5
+WING_S_MIN_D = 45
+WING_S_MAX = 2
+WING_S_MS = 600
+WING_S_TAP_MS = 60
+#   Bóng bị đẩy lên trước (sau khi nhấp S) cách chân dưới WING_FOLLOW m và mới rời vùng xử lý chưa quá WING_FOLLOW_S giây thì vẫn chạy theo.
+WING_FOLLOW = 5
+WING_FOLLOW_S = 0.8
+#   Dốc biên bị chặn (WING_BLOCK = 1): đối thủ đứng phía trước trong WING_BLOCK_DIST m, lệch ngang dưới WING_BLOCK_HALF m
+#   -> thôi dốc biên, né vào trong (joy chéo vào trong, độ chéo WING_DODGE_IN: 1 = 45 độ) trong tối đa WING_DODGE_S giây và chuyền cho
+#   đồng đội trống (cách PASS_MIN_DIST tới 30 m, trống theo OPEN_NEAR / OPEN_LANE, ưu tiên người gần khung thành).
+#   Không có ai thì đá tiếp như thường; WING_ABORT_S giây sau mới dốc biên lại.
+WING_BLOCK = 1
+WING_BLOCK_DIST = 5
+WING_BLOCK_HALF = 2.5
+WING_DODGE_IN = 1
+WING_DODGE_S = 0.8
+WING_ABORT_S = 2.5
+#   Tạt: khi bóng cách vạch cuối sân WING_CROSS_LINE m (WING_CROSS_LINE = 0 thì tạt khi d <= WING_CROSS_D), bóng cách chân dưới WING_KICK_BALL m.
+#   Joy giữ nguyên như khi chạy, chờ WING_JOY_MS ms rồi bấm nút theo d. Nút: 0 = A, 1 = B, 2 = C (tạt bổng):
+WING_CROSS_LINE = 12
+WING_CROSS_D = 36
+WING_KICK_BALL = 1.5
+WING_JOY_MS = 0
+#      d >= WING_A_D              : nút WING_BTN1, giữ WING_A_MS ms
+#      WING_A2_D <= d < WING_A_D  : nút WING_BTN2, giữ WING_A2_MS ms
+#      WING_B_D  <= d < WING_A2_D : nút WING_BTN3, giữ WING_B_MS ms
+#      WING_B2_D <= d < WING_B_D  : nút WING_BTN4, giữ WING_B2_MS ms
+#      d < WING_B2_D              : nút WING_BTN5, giữ WING_B3_MS ms
+#   Hiện tại: 30 m trở lên A 600 | 25-30 A 550 | 15-25 A 500 | 10-15 A 450 | dưới 10 A 400.
+WING_A_D = 30
+WING_BTN1 = 0
+WING_A_MS = 600
+WING_A2_D = 25
+WING_BTN2 = 0
+WING_A2_MS = 550
+WING_B_D = 15
+WING_BTN3 = 0
+WING_B_MS = 500
+WING_B2_D = 10
+WING_BTN4 = 0
+WING_B2_MS = 450
+WING_BTN5 = 0
+WING_B3_MS = 400
+#   Sau khi tạt (chỉ khi WING_FIN_TAPS >= 1): nhả joy, chờ WING_WAIT_MS ms cho bóng bay vào, rồi kéo joy lại như lúc tạt và nhấp A WING_FIN_TAPS lần
+#   (mỗi lần chạm WING_FIN_TAP_MS ms, nghỉ WING_FIN_GAP_MS ms) để đánh đầu / sút. WING_FIN_TAPS = 0: tạt xong nhả nút và joy, đá tiếp bình thường.
+WING_WAIT_MS = 600
+WING_FIN_TAPS = 0
+WING_FIN_TAP_MS = 60
+WING_FIN_GAP_MS = 60
+#   Góc sân (cách vạch cuối dưới CROSS_LINE m, lệch ra cánh hơn CROSS_WIDE m) khi KHÔNG ở vùng đỏ: rê vào trong, có đường thì chuyền B vào.
+CROSS_LINE = 12
+CROSS_WIDE = 13
+
+# ======================================================================
+# 9. PHÒNG NGỰ (mất bóng)
+# ======================================================================
+# 1 = mất bóng: nhấn giữ B liên tục tới khi lấy lại bóng.
+HOLD_B_DEF = 1
+# 1 = vừa giữ B vừa kéo joy về phía bóng; 0 = chỉ giữ B.
+DEF_JOY = 1
+# Bóng cách 1 trong 4 đường biên (2 biên dọc, 2 vạch cuối) dưới bao nhiêu m thì nhả joy, chỉ giữ B (0 = tắt).
+EDGE_FREE = 4
+# Chỉ nhả B khi đối thủ gần nhất ở xa bóng hơn người mình ít nhất bao nhiêu m (hoặc người mình giữ bóng liên tục 0,35 giây).
+REL_GAP = 0.4
+# 1 = khi phòng ngự giữ thêm điểm PRESS2_X, PRESS2_Y (gọi người thứ 2 vào kèm), nhả cùng lúc với B khi lấy lại bóng.
+PRESS2 = 1
+# Điểm phòng ngự giữa màn hình: mỗi lần nhấn giữ ít nhất CC_MIN_HOLD giây, nhả ra rồi chờ ít nhất CC_MIN_GAP giây mới nhấn lại.
+CC_MIN_HOLD = 1
+CC_MIN_GAP = 0.8
+# Thủ môn mình gần bóng nhất và không đối thủ nào trong GK_OPP_DIST m = thủ môn đang giữ bóng: nhả B, chờ GK_WAIT giây rồi chuyền.
+GK_OPP_DIST = 5
+GK_WAIT = 0.5
+
+# ======================================================================
+# 10. BÓNG CHẾT, ĐÁ PHẠT, NÉM BIÊN
+# ======================================================================
+# Bóng đứng yên (đá phạt, giao bóng...) bao nhiêu giây thì mới đá.
+RESTART_WAIT = 1
+# Chỉ coi bóng đứng yên khi trong bao nhiêu giây gần như không lăn.
+STILL_WIN = 0.4
+# Đá phạt: đối thủ gần nhất phải cách bóng xa hơn bao nhiêu m (hàng rào cách khoảng 9 m).
+SETP_OPP_DIST = 8
+# 1 = nhận biết đá phạt / pen bằng biểu tượng góc phải trên và ô "YARDS" (có ô = phạt gần, không có = phạt xa).
+SP_ICONS = 1
+# 1 = ném biên: bóng nằm yên ở biên dọc, người mình cầm bóng -> ném cho đồng đội gần (4-20 m).
+THROW_IN = 1
+#   Đá phạt gần (cách khung thành dưới FK_NEAR_DIST m): lệch trục giữa dưới FK_SHOOT_WIDE m thì sút, góc hẹp thì chuyền ngắn B.
+FK_NEAR_DIST = 30
+FK_SHOOT_WIDE = 14
+# 1 = phạt trực tiếp: joy hướng 12 giờ, bấm A FK_A_MS ms. 0 = sút kiểu cũ giữ A FK_SHOOT_MS ms.
+FK_CLOCK = 1
+FK_A_MS = 350
+FK_SHOOT_MS = 200
+# Pen kiểu cũ và phạt trực tiếp: giữ joy bao nhiêu ms trước khi bấm, nhả nút xong giữ joy thêm SP_RELEASE_MS ms.
+SP_JOY_MS = 150
+SP_RELEASE_MS = 800
+#   Đá phạt xa: câu C cho đồng đội trống phía trên, cách 12 tới FK_LOB_MAX_DIST m.
+#   Giữ C = FK_LOB_MS_BASE + FK_LOB_MS_PER_M x khoảng cách, tối đa FK_LOB_MS_MAX ms.
+FK_LOB_MAX_DIST = 45
+FK_LOB_MS_BASE = 200
+FK_LOB_MS_PER_M = 5
+FK_LOB_MS_MAX = 450
+
+# ======================================================================
+# 11. PHẠT GÓC (giống AutokickLD)
+# ======================================================================
+# 1 = đá phạt góc kiểu AutokickLD. 0 = chuyền ngắn như đá phạt thường.
+CORNER_LD = 1
+#   Nhận biết: bóng đứng yên cách vạch cuối và biên dọc phía đối thủ dưới CORNER_ZONE m, người mình cách bóng dưới CORNER_NEAR m.
+CORNER_ZONE = 3
+CORNER_NEAR = 3
+#   Trình tự: chờ CORNER_WAIT_MS -> joy tới điểm tạt, ngắm CORNER_AIM_MS -> bấm nút CORNER_CROSS_BTN trong CORNER_CROSS_MS (joy vẫn giữ)
+#   -> giữ joy thêm CORNER_HOLD_MS -> nhả joy, chờ bóng bay CORNER_FLIGHT_MS -> joy tới điểm đánh đầu và nhấp nút CORNER_HEAD_BTN
+#   CORNER_HEAD_TAPS lần (mỗi lần giữ CORNER_HEAD_MS, cứ CORNER_HEAD_GAP_MS một lần) -> nhả joy.
+CORNER_WAIT_MS = 1300
+CORNER_AIM_MS = 500
+CORNER_CROSS_BTN = 0
+CORNER_CROSS_MS = 380
+CORNER_HOLD_MS = 650
+CORNER_FLIGHT_MS = 900
+CORNER_HEAD_BTN = 0
+CORNER_HEAD_TAPS = 4
+CORNER_HEAD_MS = 80
+CORNER_HEAD_GAP_MS = 160
+#   Điểm joy (px tính từ tâm joystick, X dương = sang phải, Y dương = lên trên). Góc TRÁI = bóng ở bên trái màn hình.
+CORNER_L_CROSS_X = 25
+CORNER_L_CROSS_Y = 43
+CORNER_L_HEAD_X = -13
+CORNER_L_HEAD_Y = 48
+CORNER_R_CROSS_X = -25
+CORNER_R_CROSS_Y = 43
+CORNER_R_HEAD_X = 13
+CORNER_R_HEAD_Y = 48
+
+# ======================================================================
+# 12. ĐÁ PEN
+# ======================================================================
+# 1 = đá pen kiểu AutokickLD (khuyên dùng): chờ PEN_WAIT_MS, joy lệch (PEN_LX hoặc PEN_RX ngẫu nhiên, PEN_Y) px so với tâm joy,
+#   giữ PEN_JOY_MS, bấm B PEN_LD_B_MS, giữ joy thêm PEN_AFTER_MS rồi nhả.
+PEN_LD = 1
+PEN_WAIT_MS = 1000
+PEN_JOY_MS = 1000
+PEN_LD_B_MS = 200
+PEN_AFTER_MS = 2000
+PEN_LX = -15
+PEN_RX = 15
+PEN_Y = -50
+#   Hai cách cũ, chỉ dùng khi PEN_LD = 0:
+# PEN_CLOCK = 1: joy ngẫu nhiên lệch PEN_CLOCK_DEG độ khỏi 12 giờ (30 = 11 giờ / 1 giờ), bấm B PEN_B_MS ms.
+PEN_CLOCK = 1
+PEN_CLOCK_DEG = 30
+PEN_B_MS = 250
+# PEN_CLOCK = 0: giữ B PEN_MS ms; PEN_AIM = 1 thì kéo joy vào góc cách giữa khung thành PEN_AIM_X m.
+PEN_MS = 250
+PEN_AIM = 0
+PEN_AIM_X = 2.5
+
+# ======================================================================
+# VPHONEGAGA (may ao ARM)
+# ======================================================================
+# TOUCH_MODE: 0 = tu chon (cam ung ao uinput, khong duoc thi ghi thang vao man hinh cam ung that), 1 = chi uinput, 2 = chi man hinh that
+TOUCH_MODE = 0
+# Xoay toa do cham theo man hinh may ao: TOUCH_ROT_AUTO = 1 tu do. Neu joystick di sai huong thi them dong TOUCH_ROT = 1 (thu 3 neu van sai)
+TOUCH_ROT_AUTO = 1
+# Man hinh rong hon 16:9 (vi du 1600x720): ghim nut trai/phai vao mep man hinh. 0 = tat
+ASPECT_FIX = 1
+# Chua biet camera cua ban game: o tran dau dau tien bot dung 40 giay de do camera. 0 = tat
+AUTO_CAM = 1

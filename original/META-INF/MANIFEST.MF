@@ -1,0 +1,60 @@
+Manifest-Version: 1.0
+Created-By: 21.0.13.1 (Ubuntu)
+
+Name: assets/fastkickai
+SHA-256-Digest: aflW5UFPnpWbpAwpSLikgDX6zBSJ5uyiIyQT6NweEpM=
+
+Name: res/mipmap-mdpi-v4/ic_launcher.png
+SHA-256-Digest: f6aJHJXinV10l0t6DuFymhpj03l49xFkWgrRwDZ8bJ4=
+
+Name: res/drawable-hdpi-v4/ic_stat.png
+SHA-256-Digest: ip15yVxLnqj853eiOv1HTWj/rYSgul6s435FYeyI6W8=
+
+Name: AndroidManifest.xml
+SHA-256-Digest: 0qJOYjpkhfA0L3Z5YgbB/Eoc6La9T6hA2DlkAriktsc=
+
+Name: res/drawable-xxxhdpi-v4/ic_stat.png
+SHA-256-Digest: 4GkChheM5OSLs7PZjo8b7CtHoVGvBv2KYPdmrQD83Jc=
+
+Name: res/drawable-nodpi-v4/mode_live.png
+SHA-256-Digest: SeQrXvX0gY343bwhevVmyjQU12ToUvdAhTg1jTRaNs0=
+
+Name: res/mipmap-xhdpi-v4/ic_launcher.png
+SHA-256-Digest: VvMZEDx4eaE8uSdEvRYUwQzAFBIyl08wibsWq4RGlcQ=
+
+Name: res/drawable-xhdpi-v4/ic_stat.png
+SHA-256-Digest: UDBD0e9AEeVnVB64OwM3b6ZvGUpjvzr4wSR+7sZVk6s=
+
+Name: res/drawable-mdpi-v4/ic_stat.png
+SHA-256-Digest: H9UaaORZqrOmsJdtxMOd3ay1igIKK26NtCg9HbHT+6o=
+
+Name: res/mipmap-hdpi-v4/ic_launcher.png
+SHA-256-Digest: RxhNQKNGb9byj/Wk2fa24CElz0usH9SPyy7mmXKB8iE=
+
+Name: res/mipmap-xxxhdpi-v4/ic_launcher.png
+SHA-256-Digest: DbBzCmaMO9IfvSBfAygOpWH4s/W+dfwrugPVlxRBet4=
+
+Name: assets/config_macdinh.txt
+SHA-256-Digest: QvhrkxCJ1sPa8NpANFAWeAcsqRBvLg9EUUC1Ubab0c4=
+
+Name: res/drawable-nodpi-v4/mode_cpu.png
+SHA-256-Digest: lstHbxmB8pXjnSNG8KkGsUYh6k5D4LP5fKkp0WRdSYs=
+
+Name: res/drawable-xxhdpi-v4/ic_stat.png
+SHA-256-Digest: MpNKp5Ej9wqM+5xxlRnD4oAR7ybhpOykwvzOS3JIzSo=
+
+Name: resources.arsc
+SHA-256-Digest: CSpVqQIL2RFeY4d33ZgsW1nWQ3+tvNcPirOAeJUt/C0=
+
+Name: classes.dex
+SHA-256-Digest: BTqx2+V4kCj3G8fZMcVcgdEgRRQg0Fbg5brmKsS/9Y0=
+
+Name: res/drawable-nodpi-v4/logo.png
+SHA-256-Digest: aC/+9vfx2F7bvaIOYvoKWlCiroMZOK0HAoBWIMc/27Q=
+
+Name: assets/lic_url.txt
+SHA-256-Digest: 1c+nWUIAYPj63ZZaBTn+Fwx0mgxjPdosOKEmTsSZpFw=
+
+Name: res/mipmap-xxhdpi-v4/ic_launcher.png
+SHA-256-Digest: UQdXQ/9cyrbIUw769+kNNF5Lw+RrWjb6slX2nyog9Fo=
+

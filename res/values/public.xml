@@ -1,13 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <public type="drawable" name="ic_brand_logo" id="0x7f010000" />
-    <public type="drawable" name="ic_launcher_background" id="0x7f010001" />
-    <public type="drawable" name="ic_launcher_monochrome" id="0x7f010002" />
-    <public type="drawable" name="ic_stat_goat" id="0x7f010003" />
-    <public type="mipmap" name="ic_launcher" id="0x7f020000" />
-    <public type="mipmap" name="ic_launcher_foreground" id="0x7f020001" />
-    <public type="mipmap" name="ic_launcher_round" id="0x7f020002" />
-    <public type="string" name="app_name" id="0x7f030000" />
-    <public type="style" name="Theme.Goat" id="0x7f040000" />
-    <public type="xml" name="network_security_config" id="0x7f050000" />
+    <public type="drawable" name="ic_stat" id="0x7f020000" />
+    <public type="drawable" name="logo" id="0x7f020001" />
+    <public type="drawable" name="mode_cpu" id="0x7f020002" />
+    <public type="drawable" name="mode_live" id="0x7f020003" />
+    <public type="mipmap" name="ic_launcher" id="0x7f030000" />
+    <public type="string" name="app_name" id="0x7f040000" />
 </resources>
