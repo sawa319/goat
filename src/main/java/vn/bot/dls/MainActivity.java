@@ -7,11 +7,14 @@ import android.provider.Settings;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.Toast;
+import android.widget.TextView;
+import android.widget.ScrollView;
 import android.media.projection.MediaProjectionManager;
 
 public class MainActivity extends Activity {
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
+        Log.install(this);
         Button bt = new Button(this);
         bt.setText("Bật DLS Bot trong Trợ năng");
         bt.setOnClickListener(v -> startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)));
@@ -23,7 +26,13 @@ public class MainActivity extends Activity {
         box.setOrientation(LinearLayout.VERTICAL);
         box.addView(bt);
         box.addView(cap);
-        setContentView(box);
+        TextView log = new TextView(this);
+        log.setTextIsSelectable(true);
+        log.setText("Bước cuối: " + Log.read(this, "step") + "\nLỗi: " + Log.read(this, "error"));
+        box.addView(log);
+        ScrollView scroll = new ScrollView(this);
+        scroll.addView(box);
+        setContentView(scroll);
     }
 
     @Override protected void onActivityResult(int req, int result, Intent d) {

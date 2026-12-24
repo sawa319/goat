@@ -47,7 +47,9 @@ public class BotService extends AccessibilityService {
         @Override public void run() {
             if (!running) return;
             try {
+                Log.save(BotService.this, "step", "1 tạo màn hình ảo");
                 prepare();
+                Log.save(BotService.this, "step", "2 lấy ảnh");
                 Image img = reader.acquireLatestImage();
                 if (img != null) {
                     Image.Plane pl = img.getPlanes()[0];
@@ -56,7 +58,9 @@ public class BotService extends AccessibilityService {
                     bmp.copyPixelsFromBuffer(pl.getBuffer());
                     Bitmap cut = Bitmap.createBitmap(bmp, 0, 0, img.getWidth(), img.getHeight());
                     img.close();
+                    Log.save(BotService.this, "step", "3 nhận diện");
                     act(cut);
+                    Log.save(BotService.this, "step", "5 xong một vòng");
                 }
                 next();
             } catch (Throwable e) { fail(e); }
@@ -153,11 +157,13 @@ public class BotService extends AccessibilityService {
     }
 
     private void send(Path path, int ms) {
+        Log.save(this, "step", "4 bấm màn hình");
         dispatchGesture(new GestureDescription.Builder()
                 .addStroke(new GestureDescription.StrokeDescription(path, 0, ms)).build(), null, null);
     }
 
     @Override protected void onServiceConnected() {
+        Log.install(this);
         wm = getSystemService(WindowManager.class);
         panel = new LinearLayout(this);
         panel.setBackgroundColor(0xAA000000);
