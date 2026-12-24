@@ -164,6 +164,8 @@ public class BotService extends AccessibilityService {
 
     @Override protected void onServiceConnected() {
         Log.install(this);
+        Log.save(this, "service", "đã khởi động, đang tạo thanh nổi");
+        try {
         wm = getSystemService(WindowManager.class);
         panel = new LinearLayout(this);
         panel.setBackgroundColor(0xAA000000);
@@ -185,6 +187,11 @@ public class BotService extends AccessibilityService {
                 WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE, PixelFormat.TRANSLUCENT);
         lp.gravity = Gravity.TOP | Gravity.CENTER_HORIZONTAL;
         wm.addView(panel, lp);
+            Log.save(this, "service", "đã tạo thanh nổi");
+            Toast.makeText(this, "DLS Bot đã chạy", Toast.LENGTH_LONG).show();
+        } catch (Throwable e) {
+            Log.save(this, "service", "lỗi: " + android.util.Log.getStackTraceString(e));
+        }
     }
 
     private Button button(String text) {

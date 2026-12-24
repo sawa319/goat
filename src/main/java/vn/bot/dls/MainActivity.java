@@ -28,7 +28,7 @@ public class MainActivity extends Activity {
         box.addView(cap);
         TextView log = new TextView(this);
         log.setTextIsSelectable(true);
-        log.setText("Bước cuối: " + Log.read(this, "step") + "\nLỗi: " + Log.read(this, "error"));
+        log.setText("Dịch vụ: " + Log.read(this, "service") + "\nBước cuối: " + Log.read(this, "step") + "\nLỗi: " + Log.read(this, "error"));
         box.addView(log);
         ScrollView scroll = new ScrollView(this);
         scroll.addView(box);
